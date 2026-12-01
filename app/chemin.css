@@ -327,5 +327,5 @@
 .chemin .header-btn{background:#fff;color:#0a0a0a;border:1px solid #e5e5e5;border-radius:8px;min-height:40px;padding:0 16px;font-family:var(--font-sans),Arial,sans-serif;font-size:14px;font-weight:500;letter-spacing:0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .chemin .header-btn:hover,.chemin .header-btn:focus-visible{background:#f5f5f5;border-color:#e5e5e5;color:#0a0a0a}
 @media(max-width:700px){.chemin .header-btn{min-height:36px;padding:0 12px;font-size:13px}}
-/* Mobile étroit : Contact reste dans le menu et le pied de page, faute de place à côté du logo. */
-@media(max-width:480px){.chemin .header-contact{display:none}}
+/* Mobile étroit : logo seul au centre pour laisser la place à Contact et Inscriptions. */
+@media(max-width:480px){.chemin header>.brand>span{display:none}.chemin header>.header-actions{gap:6px}}

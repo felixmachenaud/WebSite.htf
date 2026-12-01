@@ -289,7 +289,7 @@ export function CheminLanding({ news, chrome }: Props) {
             </button>
           )}
         />
-        <a href="#depart" className="brand">
+        <a href="#depart" className="brand" aria-label={chrome.brand}>
           <img className="brand-logo" src="/images/logo.png" alt="" width={44} height={41} />
           <span>
             {chrome.brand}

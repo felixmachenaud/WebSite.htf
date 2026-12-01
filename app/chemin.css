@@ -312,10 +312,12 @@
 .chemin header>.brand{display:flex;align-items:center;gap:12px;text-align:left}
 .chemin .brand-logo{width:44px;height:auto;flex-shrink:0}
 .chemin header>.brand small{text-align:left}
-@media(max-width:700px){.chemin .brand-logo{width:28px}.chemin header>.brand{gap:6px;font-size:16px;letter-spacing:.5px}.chemin header>.brand small{letter-spacing:0}}
+@media(max-width:700px){.chemin header{grid-template-columns:auto 1fr auto}.chemin .brand-logo{width:40px}.chemin header>.brand{gap:6px;font-size:16px;letter-spacing:.5px}.chemin header>.brand small{letter-spacing:0}}
 
 /* Onde au clic/toucher sur les boutons (créée par CheminLanding), discrète. */
 .chemin .text-link,.chemin .dark-link,.chemin .admissions{position:relative;overflow:hidden;isolation:isolate}
-.chemin span.ripple{display:block;color:inherit;font-size:0;position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);pointer-events:none;z-index:-1;animation:chemin-ripple .6s ease-out forwards}
-@keyframes chemin-ripple{to{transform:scale(2.2);opacity:0}}
+.chemin span.ripple{display:block;color:inherit;position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);pointer-events:none;z-index:-1;font-size:0;will-change:transform,opacity}
+.chemin .text-link,.chemin .dark-link,.chemin .admissions{transition:background-color .25s,color .25s,border-color .25s,transform .15s ease-out}
+.chemin .text-link:active,.chemin .dark-link:active,.chemin .admissions:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.chemin .text-link,.chemin .dark-link,.chemin .admissions{transition:none}.chemin .text-link:active,.chemin .dark-link:active,.chemin .admissions:active{transform:none}}
 @media(max-width:400px){.chemin header .brand .brand-description{font-size:7px}}

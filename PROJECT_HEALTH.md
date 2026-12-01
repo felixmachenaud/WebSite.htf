@@ -342,6 +342,13 @@ Les identifiants reprennent ceux de l'audit. Une entrée n'est jamais supprimée
 - Cause : demande limitée à l'accueil ; les pages intérieures suivent la maquette `références/`.
 - Action : si le client veut une charte unique, aligner Navbar et Footer sur l'en-tête et le pied du prototype.
 
+### CONT-05 [OPEN] [LOW] 2026-12-01
+
+- Composant : `components/Footer.tsx`, `app/admin/Editor.tsx`
+- Constat : le nouveau pied de page commun n'affiche plus `footer.newsletterTitle` ni `footer.newsletterBody` ; ces champs restent modifiables dans l'admin sans effet visible.
+- Cause : refonte du pied de page sur le modèle fourni (marque, plan du site, informations, coordonnées).
+- Action : retirer ces champs de l'admin, ou réafficher la lettre d'information quand elle existera.
+
 ### SEC-17 [FIXED] [MEDIUM] 2026-11-20
 
 - Composant : `lib/admin-auth.ts` (`verifyPassword`, scrypt N=16384) sur Cloudflare Workers

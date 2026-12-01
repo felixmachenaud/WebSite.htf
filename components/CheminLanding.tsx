@@ -20,7 +20,6 @@ const VALEURS = "/a-propos";
 
 type Props = {
   news: ActualiteItem[];
-  footer: SiteContent["footer"];
   chrome: SiteContent["chrome"];
 };
 
@@ -51,7 +50,7 @@ function formatDate(iso?: string) {
   return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 }
 
-export function CheminLanding({ news, footer, chrome }: Props) {
+export function CheminLanding({ news, chrome }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -67,10 +66,22 @@ export function CheminLanding({ news, footer, chrome }: Props) {
     const endEl = $<HTMLElement>("#horizon");
     const endingRoute = $<SVGPathElement>(".sendoff-route path");
     const newsRoute = $<SVGPathElement>(".news-route path");
-    const counter = $<HTMLElement>("#counter");
     const next = $<HTMLAnchorElement>("#next");
     const bar = $<HTMLElement>("#progress-bar");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    // Onde discrète au clic ou au toucher des boutons (désactivée si mouvements réduits).
+    const onPress = (e: PointerEvent) => {
+      const btn = (e.target as Element).closest<HTMLElement>(".text-link, .dark-link, .admissions");
+      if (!btn || reduced.matches) return;
+      const r = btn.getBoundingClientRect();
+      const size = Math.max(r.width, r.height);
+      const dot = document.createElement("span");
+      dot.className = "ripple";
+      dot.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
+      dot.addEventListener("animationend", () => dot.remove());
+      btn.append(dot);
+    };
+    root.addEventListener("pointerdown", onPress);
     let queued = false;
     let active = -1;
     let bounds = { newsTop: 0, newsHeight: 1, endTop: 0, endHeight: 1 };
@@ -139,7 +150,6 @@ export function CheminLanding({ news, footer, chrome }: Props) {
           if (i === shown) dot.setAttribute("aria-current", "step");
           else dot.removeAttribute("aria-current");
         });
-        counter.textContent = `0${shown + 1} / 04`;
         next.href = shown < 3 ? `#${ANCHORS[shown + 1]}` : "#actualites";
       }
       const d = curve(reduced.matches ? 1 : p);
@@ -223,6 +233,7 @@ export function CheminLanding({ news, footer, chrome }: Props) {
       removeEventListener("load", remeasure);
       reduced.removeEventListener("change", schedule);
       document.removeEventListener("click", onClick);
+      root.removeEventListener("pointerdown", onPress);
       observer?.disconnect();
     };
   }, []);
@@ -242,11 +253,14 @@ export function CheminLanding({ news, footer, chrome }: Props) {
           )}
         />
         <a href="#depart" className="brand">
-          {chrome.brand}
-          <small className="brand-description">COLLÈGE &amp; LYCÉE DE GARÇONS</small>
+          <img className="brand-logo" src="/images/logo.png" alt="" width={44} height={41} />
+          <span>
+            {chrome.brand}
+            <small className="brand-description">COLLÈGE &amp; LYCÉE DE GARÇONS</small>
+          </span>
         </a>
         <Link href="/a-propos/inscriptions" className="admissions">
-          Inscriptions <span aria-hidden="true">↗</span>
+          Inscriptions
         </Link>
       </header>
       <main>
@@ -263,7 +277,7 @@ export function CheminLanding({ news, footer, chrome }: Props) {
                     <em>agir dans le monde.</em>
                   </h1>
                   <a className="text-link" href="#confiance">
-                    Découvrir notre projet <span>↓</span>
+                    Découvrir notre projet
                   </a>
                 </div>
               </section>
@@ -280,7 +294,7 @@ export function CheminLanding({ news, footer, chrome }: Props) {
                     <em className="title-line">donner le meilleur de soi.</em>
                   </h2>
                   <Link className="text-link" href={`${VALEURS}#sens`}>
-                    En savoir plus <span aria-hidden="true">→</span>
+                    En savoir plus
                   </Link>
                 </div>
               </section>
@@ -297,7 +311,7 @@ export function CheminLanding({ news, footer, chrome }: Props) {
                     </em>
                   </h2>
                   <Link className="text-link" href={`${VALEURS}#excellence`}>
-                    En savoir plus <span aria-hidden="true">→</span>
+                    En savoir plus
                   </Link>
                 </div>
               </section>
@@ -316,7 +330,7 @@ export function CheminLanding({ news, footer, chrome }: Props) {
                     </em>
                   </h2>
                   <Link className="text-link" href={`${VALEURS}#ouverture`}>
-                    En savoir plus <span aria-hidden="true">→</span>
+                    En savoir plus
                   </Link>
                 </div>
               </section>
@@ -342,11 +356,9 @@ export function CheminLanding({ news, footer, chrome }: Props) {
               ))}
             </nav>
             <div className="stage-bottom">
-              <span />
               <a href="#confiance" id="next">
-                FAITES DÉFILER <span>↓</span>
+                FAITES DÉFILER
               </a>
-              <span id="counter">01 / 04</span>
             </div>
             <div className="progress">
               <div id="progress-bar" />
@@ -358,7 +370,7 @@ export function CheminLanding({ news, footer, chrome }: Props) {
           <div className="news-heading">
             <h2>La vie à Hautefeuille</h2>
             <Link className="dark-link" href="/a-propos/information-generale#actualites">
-              Toutes les actualités <span aria-hidden="true">→</span>
+              Toutes les actualités
             </Link>
           </div>
           <div className="news-grid">
@@ -372,7 +384,7 @@ export function CheminLanding({ news, footer, chrome }: Props) {
                 {formatDate(item.date) ? <time dateTime={item.date}>{formatDate(item.date)}</time> : null}
                 <h3>{item.titre}</h3>
                 <Link className="dark-link" href={`/nouvelles/${item.slug}`}>
-                  Lire l’article <span aria-hidden="true">→</span>
+                  Lire l’article
                 </Link>
               </article>
             ))}
@@ -408,48 +420,6 @@ export function CheminLanding({ news, footer, chrome }: Props) {
         </section>
       </main>
 
-      <footer>
-        <div className="footer-brand">
-          <a className="brand" href="#depart">
-            {chrome.brand}
-            <small>COLLÈGE &amp; LYCÉE POUR GARÇONS</small>
-          </a>
-          <p>Courbevoie et Bois-Colombes</p>
-        </div>
-        <address>
-          <strong>Collège Hautefeuille</strong>
-          <br />
-          {footer.addressCourbevoie.split("\n").map((l) => (
-            <span key={l}>
-              {l}
-              <br />
-            </span>
-          ))}
-        </address>
-        <address>
-          <strong>Lycée Hautefeuille</strong>
-          <br />
-          {footer.addressBoisColombes.split("\n").map((l) => (
-            <span key={l}>
-              {l}
-              <br />
-            </span>
-          ))}
-        </address>
-        <div className="footer-practical">
-          <a href={footer.phoneHref}>{footer.phone}</a>
-          <a href={`mailto:${footer.email}`}>{footer.email}</a>
-          <a href={chrome.ecoleDirecteHref} target="_blank" rel="noopener noreferrer">
-            ÉcoleDirecte
-          </a>
-          <Link href="/contact">{chrome.contactLabel}</Link>
-        </div>
-        <div className="footer-bottom">
-          <Link href="/mentions-legales">{footer.legalMentions}</Link>
-          <Link href="/confidentialite">{footer.legalPrivacy}</Link>
-          <a href="#depart">Retour au début ↑</a>
-        </div>
-      </footer>
     </div>
   );
 }

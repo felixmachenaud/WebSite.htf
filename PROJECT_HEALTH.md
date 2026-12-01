@@ -342,6 +342,13 @@ Les identifiants reprennent ceux de l'audit. Une entrée n'est jamais supprimée
 - Cause : demande limitée à l'accueil ; les pages intérieures suivent la maquette `références/`.
 - Action : si le client veut une charte unique, aligner Navbar et Footer sur l'en-tête et le pied du prototype.
 
+### SEC-18 [MONITOR] [MEDIUM] 2026-12-01
+
+- Composant : `components/AdresseCards.tsx`, `app/confidentialite/page.tsx`
+- Constat : les plans Google Maps se chargent sans action du visiteur ; Google reçoit l'IP et peut déposer des cookies sans consentement préalable.
+- Cause : choix du client (DECISIONS.md, 2026-12-01), en remplacement du chargement au clic.
+- Action : informer l'école du risque CNIL ; revenir au chargement au clic ou ajouter un bandeau de consentement si elle le demande.
+
 ### CONT-05 [OPEN] [LOW] 2026-12-01
 
 - Composant : `components/Footer.tsx`, `app/admin/Editor.tsx`

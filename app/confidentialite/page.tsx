@@ -81,8 +81,8 @@ export default async function ConfidentialitePage() {
               )}
             </li>
             <li>
-              Google Maps : la carte n&apos;est chargée qu&apos;après un clic sur « Afficher la carte ».
-              Google peut alors recevoir votre adresse IP.
+              Google Maps : la page « Informations pratiques » affiche deux plans Google Maps. À leur
+              affichage, Google reçoit votre adresse IP et peut déposer ses propres cookies.
             </li>
             <li>
               Hébergeur du site : {hostDisplay()} Les polices sont embarquées au moment de la

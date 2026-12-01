@@ -310,9 +310,9 @@
 /* Titre du site : logo à gauche, HAUTEFEUILLE en Cormorant Garamond semi-gras. */
 .chemin .brand{font-family:var(--font-brand),Georgia,serif;font-weight:600}
 .chemin header>.brand{display:flex;align-items:center;gap:12px;text-align:left}
-.chemin .brand-logo{width:44px;height:auto;flex-shrink:0}
+.chemin .brand-logo{width:62px;height:auto;flex-shrink:0}
 .chemin header>.brand small{text-align:left}
-@media(max-width:700px){.chemin header{grid-template-columns:auto 1fr auto}.chemin .brand-logo{width:40px}.chemin header>.brand{gap:6px;font-size:16px;letter-spacing:.5px}.chemin header>.brand small{letter-spacing:0}}
+@media(max-width:700px){.chemin header{grid-template-columns:auto 1fr auto}.chemin .brand-logo{width:56px}.chemin header>.brand{gap:6px;font-size:16px;letter-spacing:.5px}.chemin header>.brand small{letter-spacing:0}}
 
 /* Onde au clic/toucher sur les boutons (créée par CheminLanding), discrète. */
 .chemin .text-link,.chemin .dark-link,.chemin .admissions{position:relative;overflow:hidden;isolation:isolate}

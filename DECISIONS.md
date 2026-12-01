@@ -66,6 +66,18 @@ Format : **date** — **décision** — raison — alternatives — conséquence
 
 ---
 
+## 2026-12-01 — Plans Google Maps affichés d'office
+
+**Décision** : Les deux plans de « Informations pratiques » (collège, lycée) sont des iframes Google Maps chargées sans clic préalable. Remplace la partie « carte au clic » de la décision du 2026-09-30.
+
+**Raison** : Demande explicite du client : un vrai plan visible directement.
+
+**Alternatives abandonnées** : Bouton « Afficher la carte » avant chargement (conforme, jugé moins lisible).
+
+**Conséquences** : Google reçoit l'IP des visiteurs de la page sans consentement préalable ; page Confidentialité mise à jour ; risque RGPD suivi en SEC-18.
+
+---
+
 ## 2026-09-30 — Contact : mailto + Calendly, carte Google au clic
 
 **Décision** : Pas d'iframe Maps par défaut ; chargement carte après action utilisateur. Calendly en lien externe.

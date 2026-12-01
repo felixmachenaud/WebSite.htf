@@ -276,7 +276,7 @@ export function Editor({ initial, defaults }: { initial: SiteContent; defaults: 
           <>
             <Field label="Titre du bandeau" value={content.infos.title} onChange={(title) => patch("infos", { ...content.infos, title })} />
             <Field label="Phrase d'accueil" value={content.infos.welcome} onChange={(welcome) => patch("infos", { ...content.infos, welcome })} />
-            <Field label="Bouton des cartes" value={content.infos.mapButton} onChange={(mapButton) => patch("infos", { ...content.infos, mapButton })} />
+            <Field label="Lien sous les plans" value={content.infos.mapButton} onChange={(mapButton) => patch("infos", { ...content.infos, mapButton })} />
             <Field label="Carte collège — titre" value={content.infos.collegeCardTitle} onChange={(collegeCardTitle) => patch("infos", { ...content.infos, collegeCardTitle })} />
             <Field label="Adresse du collège" value={content.infos.collegeAddress} onChange={(collegeAddress) => patch("infos", { ...content.infos, collegeAddress })} />
             <Field label="Carte lycée — titre" value={content.infos.lyceeCardTitle} onChange={(lyceeCardTitle) => patch("infos", { ...content.infos, lyceeCardTitle })} />

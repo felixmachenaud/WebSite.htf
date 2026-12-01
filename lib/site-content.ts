@@ -309,7 +309,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     welcome: "Bienvenue à l'année scolaire 2025 / 2026",
     kicker: "Informations pratiques",
     indexTitle: "Index",
-    mapButton: "Afficher la carte Google Maps",
+    mapButton: "Ouvrir dans Google Maps",
     collegeCardTitle: "Collège",
     lyceeCardTitle: "Lycée",
     collegeAddress: "5 Rue Armand Silvestre, 92400 Courbevoie, France",

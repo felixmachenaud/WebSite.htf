@@ -76,7 +76,7 @@
 .chemin.menu-open .scene .copy{left:max(470px,47%);width:calc(100% - max(470px,47%) - 8%)}
 .chemin.menu-open .scene[data-scene="1"] .copy.right{left:max(470px,47%);width:calc(100% - max(470px,47%) - 8%);bottom:78px}
 .chemin.menu-open .scene .copy h1,.chemin.menu-open .scene .copy h2{font-size:clamp(36px,3.4vw,54px)}
-.chemin .admissions{display:inline-flex;gap:22px;align-items:center;background:var(--gold);color:var(--green);border:1px solid var(--gold);padding:13px 20px;font-size:13px;border-radius:2px}
+.chemin .header-btn{display:inline-flex;gap:22px;align-items:center;background:var(--gold);color:var(--green);border:1px solid var(--gold);padding:13px 20px;font-size:13px;border-radius:2px}
 .chemin .unlinked{cursor:default}
 .chemin .text-link{min-height:44px}
 .chemin #menu .menu-label{display:block;text-align:left;font-family:Georgia,serif;font-size:29px;margin:0 0 24px;padding:0;background:none;border:0;color:inherit;line-height:normal}
@@ -114,7 +114,7 @@
 }
 @media(max-width:700px){
 .chemin header{gap:14px;padding:0 5%}.chemin .brand{font-size:17px;letter-spacing:1px}.chemin .brand small{font-size:6px;letter-spacing:1.5px}.chemin header>.brand{margin:0 auto}
-.chemin .admissions{display:flex;font-size:11px;padding:11px 12px;gap:6px}.chemin .admissions span{display:none}
+.chemin .header-btn{display:flex;font-size:11px;padding:11px 12px;gap:6px}.chemin .header-btn span{display:none}
 .chemin #journey{height:510svh}.chemin .stage{height:100svh;min-height:680px}
 .chemin .copy.hero,.chemin .scene[data-scene="1"] .copy.right,.chemin .scene[data-scene="2"] .copy,.chemin .scene[data-scene="3"] .copy.right{left:7%;width:82%;top:auto;bottom:85px;transform:none}
 .chemin .copy.hero h1{font-size:clamp(34px,8.6vw,48px);letter-spacing:-1px;line-height:1.1}
@@ -290,21 +290,18 @@
 @media(max-width:700px){.chemin .news-photo>img{aspect-ratio:1.6}.chemin .sendoff-shade{display:block;background:none}}
 
 /* Boutons unifiés de l'accueil : pilule, contour fin, remplissage au survol, sans flèche. */
-.chemin .text-link,.chemin .dark-link,.chemin .admissions,.chemin .news-card .dark-link,.chemin .news-heading .dark-link{display:inline-flex;align-items:center;justify-content:center;gap:0;width:auto;min-height:44px;padding:11px 24px;border:1px solid;border-radius:999px;font-size:13px;line-height:1;letter-spacing:.3px;transition:background-color .25s,color .25s,border-color .25s}
+.chemin .text-link,.chemin .dark-link,.chemin .header-btn,.chemin .news-card .dark-link,.chemin .news-heading .dark-link{display:inline-flex;align-items:center;justify-content:center;gap:0;width:auto;min-height:44px;padding:11px 24px;border:1px solid;border-radius:999px;font-size:13px;line-height:1;letter-spacing:.3px;transition:background-color .25s,color .25s,border-color .25s}
 .chemin .text-link{color:#fff;border-color:#ffffffb0;background:transparent}
 .chemin .text-link:hover,.chemin .text-link:focus-visible{background:var(--cream);border-color:var(--cream);color:var(--green)}
 .chemin .dark-link{color:var(--green);border-color:var(--green);background:transparent}
 .chemin .dark-link:hover,.chemin .dark-link:focus-visible{background:var(--green);color:var(--cream)}
-.chemin .admissions{background:var(--gold);border-color:var(--gold);color:var(--green)}
-.chemin .admissions:hover,.chemin .admissions:focus-visible{background:var(--cream);border-color:var(--cream)}
 .chemin .news-card .dark-link{margin-top:6px}
 .chemin .stage-bottom{justify-content:center}
-@media(max-width:700px){.chemin .admissions{font-size:11px;padding:9px 13px;min-height:38px}}
-@media(prefers-reduced-motion:reduce){.chemin .text-link,.chemin .dark-link,.chemin .admissions{transition:none}}
+@media(prefers-reduced-motion:reduce){.chemin .text-link,.chemin .dark-link,.chemin .header-btn{transition:none}}
 /* Bandeau : menu à gauche, logo centré, Inscriptions calé sur le bord droit. */
 .chemin header{display:grid;grid-template-columns:1fr auto 1fr}
 .chemin header>.brand{margin:0;justify-self:center}
-.chemin header>.admissions{justify-self:end}
+.chemin header>.header-actions{justify-self:end;display:flex;gap:10px}
 .chemin header>#menu-toggle{justify-self:start}
 
 /* Titre du site : logo à gauche, HAUTEFEUILLE en Cormorant Garamond semi-gras. */
@@ -315,9 +312,20 @@
 @media(max-width:700px){.chemin header{grid-template-columns:auto 1fr auto}.chemin .brand-logo{width:56px}.chemin header>.brand{gap:6px;font-size:16px;letter-spacing:.5px}.chemin header>.brand small{letter-spacing:0}}
 
 /* Onde au clic/toucher sur les boutons (créée par CheminLanding), discrète. */
-.chemin .text-link,.chemin .dark-link,.chemin .admissions{position:relative;overflow:hidden;isolation:isolate}
+.chemin .text-link,.chemin .dark-link,.chemin .header-btn{position:relative;overflow:hidden;isolation:isolate}
 .chemin span.ripple{display:block;color:inherit;position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);pointer-events:none;z-index:-1;font-size:0;will-change:transform,opacity}
-.chemin .text-link,.chemin .dark-link,.chemin .admissions{transition:background-color .25s,color .25s,border-color .25s,transform .15s ease-out}
-.chemin .text-link:active,.chemin .dark-link:active,.chemin .admissions:active{transform:scale(.97)}
-@media(prefers-reduced-motion:reduce){.chemin .text-link,.chemin .dark-link,.chemin .admissions{transition:none}.chemin .text-link:active,.chemin .dark-link:active,.chemin .admissions:active{transform:none}}
+.chemin .text-link,.chemin .dark-link,.chemin .header-btn{transition:background-color .25s,color .25s,border-color .25s,transform .15s ease-out}
+.chemin .text-link:active,.chemin .dark-link:active,.chemin .header-btn:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.chemin .text-link,.chemin .dark-link,.chemin .header-btn{transition:none}.chemin .text-link:active,.chemin .dark-link:active,.chemin .header-btn:active{transform:none}}
 @media(max-width:400px){.chemin header .brand .brand-description{font-size:7px}}
+
+/* Titres de parties : sans numéro, plus grands, Poppins semi-gras. */
+.chemin .copy .eyebrow{font-family:var(--font-poppins),Arial,sans-serif;font-weight:600;font-size:clamp(18px,1.5vw,24px);letter-spacing:.14em;line-height:1.4}
+@media(max-width:700px){.chemin .copy .eyebrow{font-size:15px;letter-spacing:.1em}}
+
+/* Boutons de l'en-tête (Contact, Inscriptions) : bouton blanc à contour fin, coins doux. */
+.chemin .header-btn{background:#fff;color:#0a0a0a;border:1px solid #e5e5e5;border-radius:8px;min-height:40px;padding:0 16px;font-family:var(--font-sans),Arial,sans-serif;font-size:14px;font-weight:500;letter-spacing:0;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.chemin .header-btn:hover,.chemin .header-btn:focus-visible{background:#f5f5f5;border-color:#e5e5e5;color:#0a0a0a}
+@media(max-width:700px){.chemin .header-btn{min-height:36px;padding:0 12px;font-size:13px}}
+/* Mobile étroit : Contact reste dans le menu et le pied de page, faute de place à côté du logo. */
+@media(max-width:480px){.chemin .header-contact{display:none}}

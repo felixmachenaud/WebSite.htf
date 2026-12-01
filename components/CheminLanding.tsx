@@ -69,19 +69,55 @@ export function CheminLanding({ news, chrome }: Props) {
     const next = $<HTMLAnchorElement>("#next");
     const bar = $<HTMLElement>("#progress-bar");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    // Onde discrète au clic ou au toucher des boutons (désactivée si mouvements réduits).
-    const onPress = (e: PointerEvent) => {
-      const btn = (e.target as Element).closest<HTMLElement>(".text-link, .dark-link, .admissions");
-      if (!btn || reduced.matches) return;
-      const r = btn.getBoundingClientRect();
-      const size = Math.max(r.width, r.height);
+    // Onde des boutons : part du point touché, grandit tant que l'on appuie, s'estompe au relâchement.
+    // Rayon = distance au coin le plus éloigné, pour couvrir tout le bouton sans déborder visiblement.
+    const RIPPLE_TARGETS = ".text-link, .dark-link, .admissions";
+    const ripple = (btn: HTMLElement, x: number, y: number) => {
+      const { width, height } = btn.getBoundingClientRect();
+      const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
       const dot = document.createElement("span");
       dot.className = "ripple";
-      dot.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px`;
-      dot.addEventListener("animationend", () => dot.remove());
+      dot.style.cssText = `width:${radius * 2}px;height:${radius * 2}px;left:${x - radius}px;top:${y - radius}px`;
       btn.append(dot);
+      const grow = dot.animate([{ transform: "scale(0.2)" }, { transform: "scale(1)" }], {
+        duration: 420,
+        easing: "cubic-bezier(.2,0,0,1)",
+        fill: "forwards",
+      });
+      // Le fondu attend la fin de l'expansion : un appui bref garde une onde complète.
+      return () =>
+        grow.finished
+          .then(() => dot.animate({ opacity: 0 }, { duration: 260, fill: "forwards" }).finished)
+          .catch(() => {})
+          .finally(() => dot.remove());
+    };
+    const onPress = (e: PointerEvent) => {
+      const btn = (e.target as Element).closest<HTMLElement>(RIPPLE_TARGETS);
+      if (!btn || e.button !== 0 || reduced.matches) return;
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      let release: (() => void) | null = null;
+      // Au toucher, léger délai : un geste de défilement (pointercancel) ne déclenche pas d'onde.
+      const timer = setTimeout(() => (release = ripple(btn, x, y)), e.pointerType === "touch" ? 70 : 0);
+      const end = (ev: Event) => {
+        clearTimeout(timer);
+        if (release) release();
+        else if (ev.type === "pointerup") ripple(btn, x, y)(); // appui plus court que le délai : onde quand même
+        removeEventListener("pointerup", end);
+        removeEventListener("pointercancel", end);
+      };
+      addEventListener("pointerup", end);
+      addEventListener("pointercancel", end);
+    };
+    // Clavier (Entrée) : onde depuis le centre.
+    const onKey = (e: KeyboardEvent) => {
+      const btn = (e.target as Element).closest?.<HTMLElement>(RIPPLE_TARGETS);
+      if (e.key !== "Enter" || e.repeat || !btn || reduced.matches) return;
+      ripple(btn, btn.offsetWidth / 2, btn.offsetHeight / 2)();
     };
     root.addEventListener("pointerdown", onPress);
+    root.addEventListener("keydown", onKey);
     let queued = false;
     let active = -1;
     let bounds = { newsTop: 0, newsHeight: 1, endTop: 0, endHeight: 1 };
@@ -234,6 +270,7 @@ export function CheminLanding({ news, chrome }: Props) {
       reduced.removeEventListener("change", schedule);
       document.removeEventListener("click", onClick);
       root.removeEventListener("pointerdown", onPress);
+      root.removeEventListener("keydown", onKey);
       observer?.disconnect();
     };
   }, []);

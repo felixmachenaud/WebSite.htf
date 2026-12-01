@@ -170,6 +170,7 @@ export interface SiteContent {
 
 // Libellés CMS fusionnés par index : garder cet ordre stable une fois le CMS en service.
 const NAV: NavItem[] = [
+  { href: "/a-propos/information-generale#actualites", label: "Actualités" },
   { href: "/", label: "Accueil" },
   { href: "/a-propos", label: "Qui sommes-nous ?" },
   { href: "/a-propos/college", label: "Le Collège" },
@@ -551,10 +552,11 @@ export function mergeContent(defaults: SiteContent, saved: unknown): SiteContent
       ecoleDirecte: str(chrome.ecoleDirecte, defaults.chrome.ecoleDirecte),
       ecoleDirecteHref: str(chrome.ecoleDirecteHref, defaults.chrome.ecoleDirecteHref),
       contactLabel: str(chrome.contactLabel, defaults.chrome.contactLabel),
-      nav: mergeFixed(defaults.chrome.nav, chrome.nav, (item, savedItem) => ({
-        href: item.href,
-        label: str(isRecord(savedItem) ? savedItem.label : undefined, item.label),
-      })),
+      // Libellés retrouvés par lien et non par position : ajouter une entrée ne décale pas les libellés enregistrés.
+      nav: defaults.chrome.nav.map((item) => {
+        const saved = Array.isArray(chrome.nav) ? chrome.nav.find((n) => isRecord(n) && n.href === item.href) : undefined;
+        return { href: item.href, label: str(isRecord(saved) ? saved.label : undefined, item.label) };
+      }),
     },
     footer: {
       newsletterTitle: str(footer.newsletterTitle, defaults.footer.newsletterTitle),

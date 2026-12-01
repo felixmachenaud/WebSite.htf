@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Source_Serif_4, DM_Sans } from "next/font/google";
+import { Source_Serif_4, DM_Sans, Cormorant_Garamond } from "next/font/google";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -12,6 +12,14 @@ const sourceSerif = Source_Serif_4({
 const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+// Titre du site « HAUTEFEUILLE » (en-têtes et pied de page).
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: "600",
+  variable: "--font-brand",
   display: "swap",
 });
 
@@ -43,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={`${sourceSerif.variable} ${dmSans.variable}`}>
+    <html lang="fr" className={`${sourceSerif.variable} ${dmSans.variable} ${cormorant.variable}`}>
       <body className="min-h-screen font-sans antialiased">
         {children}
       </body>

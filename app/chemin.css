@@ -79,8 +79,6 @@
 .chemin .admissions{display:inline-flex;gap:22px;align-items:center;background:var(--gold);color:var(--green);border:1px solid var(--gold);padding:13px 20px;font-size:13px;border-radius:2px}
 .chemin .unlinked{cursor:default}
 .chemin .text-link{min-height:44px}
-.chemin .text-link span,.chemin .dark-link span{display:inline-block;transition:transform .25s}
-.chemin .text-link:hover span,.chemin .dark-link:hover span{transform:translateX(5px)}
 .chemin #menu .menu-label{display:block;text-align:left;font-family:Georgia,serif;font-size:29px;margin:0 0 24px;padding:0;background:none;border:0;color:inherit;line-height:normal}
 .chemin #menu{overflow-y:auto}
 .chemin .news{background:var(--cream);padding:105px 8% 130px;position:relative;scroll-margin-top:96px;overflow:hidden}
@@ -105,11 +103,6 @@
 .chemin .sendoff h2{font-size:clamp(34px,3.2vw,50px);line-height:1.16;letter-spacing:-1px}
 .chemin .sendoff p{font-size:16px;line-height:1.8;max-width:420px;margin-top:30px}
 .chemin .sendoff strong{font-weight:500}
-.chemin footer{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.1fr;align-items:start;padding:55px 6% 25px;gap:35px}
-.chemin footer address{font-style:normal;font-size:12px;line-height:1.9}.chemin footer address strong{font-weight:600}
-.chemin .footer-practical{display:flex;flex-direction:column;align-items:start;gap:9px;font-size:12px;overflow-wrap:anywhere}
-.chemin .footer-practical button{background:transparent;border:0;color:var(--green);padding:0;font-size:12px;min-height:28px}
-.chemin .footer-bottom{grid-column:1/-1;border-top:1px solid #183e3125;padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:10px}
 @media(min-width:701px) and (max-width:1050px){
 .chemin .copy.hero h1{font-size:clamp(43px,5.3vw,60px)}
 .chemin .scene[data-scene="1"] .copy.right,.chemin .scene[data-scene="3"] .copy.right{left:39%;width:52%}
@@ -118,7 +111,6 @@
 .chemin.menu-open .scene .copy h1,.chemin.menu-open .scene .copy h2{font-size:36px}
 .chemin .news-grid{gap:20px}.chemin .news-card h3{font-size:23px}
 .chemin .sendoff{min-height:700px}.chemin .sendoff-copy{left:62%;width:32%;top:16%}.chemin .sendoff h2{font-size:34px}
-.chemin footer{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
 .chemin header{gap:14px;padding:0 5%}.chemin .brand{font-size:17px;letter-spacing:1px}.chemin .brand small{font-size:6px;letter-spacing:1.5px}.chemin header>.brand{margin:0 auto}
@@ -143,9 +135,7 @@
 .chemin .sendoff h2{font-size:35px}.chemin .sendoff p{font-size:15px;margin:25px 0}
 .chemin .sendoff>img{position:relative;inset:auto;height:auto;width:100%;object-fit:contain;order:1;display:block}
 .chemin .sendoff-shade{display:none}.chemin .sendoff-route{opacity:.2;z-index:0}
-.chemin footer{display:grid;grid-template-columns:1fr;gap:24px;padding:38px 7% 22px}.chemin .footer-bottom{display:flex;flex-direction:column;gap:15px}
 }
-@media(prefers-reduced-motion:reduce){.chemin .text-link span,.chemin .dark-link span{transition:none}}
 
 /* Présentation sous le nom de l’établissement. */
 .chemin header .brand{text-align:center;flex:0 1 440px;min-width:0}
@@ -286,7 +276,6 @@
    (au lieu du fondu du prototype). Pilotés par components/CheminLanding.tsx. */
 .chemin .scene{opacity:1;visibility:visible;transition:none}
 .chemin .scene:not(.active){pointer-events:none}
-.chemin .footer-practical a,.chemin .footer-bottom a{color:var(--green)}
 .chemin .brand{text-transform:uppercase}
 /* Étape 01 : photo de classe (élève qui lève la main) à la place de la forêt ; le masque autour de la main n'a plus lieu d'être. */
 .chemin .stage:has(.scene[data-scene="1"].active) .ribbon{-webkit-mask-image:none;mask-image:none}
@@ -299,3 +288,34 @@
 .chemin .news-photo{position:relative;border-radius:2px;overflow:hidden}
 .chemin .news-photo>img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}
 @media(max-width:700px){.chemin .news-photo>img{aspect-ratio:1.6}.chemin .sendoff-shade{display:block;background:none}}
+
+/* Boutons unifiés de l'accueil : pilule, contour fin, remplissage au survol, sans flèche. */
+.chemin .text-link,.chemin .dark-link,.chemin .admissions,.chemin .news-card .dark-link,.chemin .news-heading .dark-link{display:inline-flex;align-items:center;justify-content:center;gap:0;width:auto;min-height:44px;padding:11px 24px;border:1px solid;border-radius:999px;font-size:13px;line-height:1;letter-spacing:.3px;transition:background-color .25s,color .25s,border-color .25s}
+.chemin .text-link{color:#fff;border-color:#ffffffb0;background:transparent}
+.chemin .text-link:hover,.chemin .text-link:focus-visible{background:var(--cream);border-color:var(--cream);color:var(--green)}
+.chemin .dark-link{color:var(--green);border-color:var(--green);background:transparent}
+.chemin .dark-link:hover,.chemin .dark-link:focus-visible{background:var(--green);color:var(--cream)}
+.chemin .admissions{background:var(--gold);border-color:var(--gold);color:var(--green)}
+.chemin .admissions:hover,.chemin .admissions:focus-visible{background:var(--cream);border-color:var(--cream)}
+.chemin .news-card .dark-link{margin-top:6px}
+.chemin .stage-bottom{justify-content:center}
+@media(max-width:700px){.chemin .admissions{font-size:11px;padding:9px 13px;min-height:38px}}
+@media(prefers-reduced-motion:reduce){.chemin .text-link,.chemin .dark-link,.chemin .admissions{transition:none}}
+/* Bandeau : menu à gauche, logo centré, Inscriptions calé sur le bord droit. */
+.chemin header{display:grid;grid-template-columns:1fr auto 1fr}
+.chemin header>.brand{margin:0;justify-self:center}
+.chemin header>.admissions{justify-self:end}
+.chemin header>#menu-toggle{justify-self:start}
+
+/* Titre du site : logo à gauche, HAUTEFEUILLE en Cormorant Garamond semi-gras. */
+.chemin .brand{font-family:var(--font-brand),Georgia,serif;font-weight:600}
+.chemin header>.brand{display:flex;align-items:center;gap:12px;text-align:left}
+.chemin .brand-logo{width:44px;height:auto;flex-shrink:0}
+.chemin header>.brand small{text-align:left}
+@media(max-width:700px){.chemin .brand-logo{width:28px}.chemin header>.brand{gap:6px;font-size:16px;letter-spacing:.5px}.chemin header>.brand small{letter-spacing:0}}
+
+/* Onde au clic/toucher sur les boutons (créée par CheminLanding), discrète. */
+.chemin .text-link,.chemin .dark-link,.chemin .admissions{position:relative;overflow:hidden;isolation:isolate}
+.chemin span.ripple{display:block;color:inherit;font-size:0;position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);pointer-events:none;z-index:-1;animation:chemin-ripple .6s ease-out forwards}
+@keyframes chemin-ripple{to{transform:scale(2.2);opacity:0}}
+@media(max-width:400px){.chemin header .brand .brand-description{font-size:7px}}

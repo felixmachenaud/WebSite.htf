@@ -71,7 +71,7 @@ export function CheminLanding({ news, chrome }: Props) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     // Onde des boutons : part du point touché, grandit tant que l'on appuie, s'estompe au relâchement.
     // Rayon = distance au coin le plus éloigné, pour couvrir tout le bouton sans déborder visiblement.
-    const RIPPLE_TARGETS = ".text-link, .dark-link, .admissions";
+    const RIPPLE_TARGETS = ".text-link, .dark-link, .header-btn";
     const ripple = (btn: HTMLElement, x: number, y: number) => {
       const { width, height } = btn.getBoundingClientRect();
       const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
@@ -296,9 +296,14 @@ export function CheminLanding({ news, chrome }: Props) {
             <small className="brand-description">COLLÈGE &amp; LYCÉE DE GARÇONS</small>
           </span>
         </a>
-        <Link href="/a-propos/inscriptions" className="admissions">
-          Inscriptions
-        </Link>
+        <div className="header-actions">
+          <Link href="/contact" className="header-btn header-contact">
+            Contact
+          </Link>
+          <Link href="/a-propos/inscriptions" className="header-btn">
+            Inscriptions
+          </Link>
+        </div>
       </header>
       <main>
         <div id="journey">
@@ -322,7 +327,7 @@ export function CheminLanding({ news, chrome }: Props) {
                 <img src={`${IMG}/prendre-confiance.jpg`} alt="Un élève lève la main pendant un cours d'allemand, la professeure face à la classe" />
                 <div className="shade" />
                 <div className="copy right">
-                  <span className="eyebrow">01 — PRENDRE CONFIANCE</span>
+                  <span className="eyebrow">PRENDRE CONFIANCE</span>
                   <h2 className="chapter-title">
                     <span className="title-line">Être encouragé,</span>
                     <br />
@@ -339,7 +344,7 @@ export function CheminLanding({ news, chrome }: Props) {
                 <img src={`${IMG}/classe-hautefeuille.jpg`} alt="Un élève de Hautefeuille lisant en classe, entouré de ses camarades" />
                 <div className="shade" />
                 <div className="copy">
-                  <span className="eyebrow">02 — SE DÉPASSER</span>
+                  <span className="eyebrow">SE DÉPASSER</span>
                   <h2 className="chapter-title">
                     <span className="title-line">Essayer, recommencer, persévérer,</span>
                     <br />
@@ -356,7 +361,7 @@ export function CheminLanding({ news, chrome }: Props) {
                 <img src={`${IMG}/engager-hautefeuille.jpg`} alt="Deux élèves de Hautefeuille travaillant ensemble au tableau" />
                 <div className="shade" />
                 <div className="copy right">
-                  <span className="eyebrow">03 — S’ENGAGER</span>
+                  <span className="eyebrow">S’ENGAGER</span>
                   <h2 className="chapter-title">
                     <span className="title-line">Prendre des responsabilités,</span>
                     <br />

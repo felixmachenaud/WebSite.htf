@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Source_Serif_4, DM_Sans, Cormorant_Garamond } from "next/font/google";
+import { Source_Serif_4, DM_Sans, Cormorant_Garamond, Poppins } from "next/font/google";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -20,6 +20,14 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: "600",
   variable: "--font-brand",
+  display: "swap",
+});
+
+// Titres de parties de l'accueil.
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: "600",
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -51,7 +59,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={`${sourceSerif.variable} ${dmSans.variable} ${cormorant.variable}`}>
+    <html lang="fr" className={`${sourceSerif.variable} ${dmSans.variable} ${cormorant.variable} ${poppins.variable}`}>
       <body className="min-h-screen font-sans antialiased">
         {children}
       </body>
